@@ -53,7 +53,7 @@ function Get-SdFakeState {
     return ($obj.GetEnumerator() | ForEach-Object { $_.Key + ':' + $_.Value }) -join ' | '
 }
 
-function Get-SdFakeSettingKey { param($Sub, $Setting) return ($Sub + '|' + $Setting) }
+function Get-SdFakeSettingKey { param($Sub, $Setting); return ($Sub + '|' + $Setting) }
 
 function Test-SdAdmin { return [bool]$script:Fake.Admin }
 function Get-SdActiveScheme { return $script:Fake.Scheme }
@@ -114,11 +114,11 @@ function Set-SdHibernate {
     $script:Fake.Caps.HiberFilePresent = $Enabled
 }
 
-function Save-SdSleepStudy { param([string]$Path) return $false }
+function Save-SdSleepStudy { param([string]$Path); return $false }
 
 function Get-SdCapabilities { return $script:Fake.Caps }
 
-function Get-SdWakeEvents { param([int]$Days = 14) return @($script:Fake.WakeEvents) }
+function Get-SdWakeEvents { param([int]$Days = 14); return @($script:Fake.WakeEvents) }
 
 function Get-SdWakeTasks { return @($script:Fake.Tasks | Where-Object { $_.WakeToRun } | ForEach-Object { [pscustomobject]@{ Path = $_.Path; Name = $_.Name; Author = $_.Author } }) }
 
@@ -136,8 +136,8 @@ function Get-SdRegValue {
     if ($script:Fake.Reg.ContainsKey($k)) { return [pscustomobject]@{ Exists = $true; Value = $script:Fake.Reg[$k] } }
     return [pscustomobject]@{ Exists = $false; Value = $null }
 }
-function Set-SdRegDword { param([string]$Path, [string]$Name, [int]$Value) $script:Fake.Reg[$Path + '|' + $Name] = $Value }
-function Remove-SdRegValue { param([string]$Path, [string]$Name) $script:Fake.Reg.Remove($Path + '|' + $Name) }
+function Set-SdRegDword { param([string]$Path, [string]$Name, [int]$Value); $script:Fake.Reg[$Path + '|' + $Name] = $Value }
+function Remove-SdRegValue { param([string]$Path, [string]$Name); $script:Fake.Reg.Remove($Path + '|' + $Name) }
 
 $script:FakeNow = [datetime]'2026-12-20T12:00:00'
 function Get-SdNow { return $script:FakeNow }

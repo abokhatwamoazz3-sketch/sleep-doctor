@@ -13,7 +13,7 @@ function Get-SdTestResult {
     return @(Invoke-SdChecks -Facts $Facts -Only @($Id))[0].Result
 }
 
-function Get-SdFakeSetting { param([string]$Name, [string]$Sub) return $script:Fake.Settings[$Sub + '|' + $script:SdSetting[$Name]] }
+function Get-SdFakeSetting { param([string]$Name, [string]$Sub); return $script:Fake.Settings[$Sub + '|' + $script:SdSetting[$Name]] }
 
 It 'every check is complete and has a unique id' {
     $checks = @(Get-SdChecks)

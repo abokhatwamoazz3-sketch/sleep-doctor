@@ -40,7 +40,7 @@ function Register-SdCheck {
 }
 
 function Get-SdChecks { return @($script:SdChecks.Values) }
-function Get-SdCheck { param([string]$Id) return $script:SdChecks[$Id] }
+function Get-SdCheck { param([string]$Id); return $script:SdChecks[$Id] }
 
 function Get-SdCheckFiles {
     param([Parameter(Mandatory)][string]$Folder)
